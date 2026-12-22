@@ -1,0 +1,14 @@
+name: Tell search engines
+on: { push: { branches: [main] } }
+permissions: { contents: read }
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - run: |
+          sleep 120
+          git diff --name-only --diff-filter=AM HEAD~1 HEAD -- '*.html' | grep -v '^404' | sed 's#index.html$##; s#^#https://knowtheroll.org/#' | jq -R . | jq -s '{host:"knowtheroll.org",key:"2a4cd8de586bbc92fac3076ffc9adcc7",keyLocation:"https://knowtheroll.org/2a4cd8de586bbc92fac3076ffc9adcc7.txt",urlList:.}' > b.json
+          jq '.urlList|length' b.json
+          [ "$(jq '.urlList|length' b.json)" = 0 ] || curl -sS -w 'answer %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' -d @b.json https://api.indexnow.org/indexnow
