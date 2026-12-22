@@ -27,10 +27,8 @@ select,input[type=search]{height:44px;border:1px solid var(--soft);border-radius
 .map svg>g:hover path,.map svg>g:hover rect{filter:brightness(1.18)}
 .map .sel{fill:none;stroke:#d9a01a;stroke-width:4;pointer-events:none}.map g[aria-pressed=true] rect{stroke:#d9a01a;stroke-width:3}.map g[data-s=HI] text{fill:var(--ink)}
 .key{display:grid;grid-template-columns:1fr min(220px,28vw) 1fr;gap:4px 10px;align-items:center;font-size:14px;white-space:nowrap;margin-top:10px}.key b{grid-column:1/-1;text-align:center;font-weight:600}.key b+span{text-align:right}.key i{height:10px;border-radius:5px;background:linear-gradient(90deg,#2a62d6,#6d7079,#c9342f)}.pick .key p{white-space:normal;grid-column:1/-1;margin:0;text-align:center;font-size:14px;max-width:none}
-.small{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
-.small button{height:44px;border:0;border-radius:6px;background:var(--f,#2c7582);color:#fff;font-weight:700}.small button[aria-pressed=true]{box-shadow:0 0 0 3px #d9a01a}
-.map .ast{display:none}
-@media(max-width:600px){.map .co{display:none}.map text{font-size:38px}.map .sel{stroke-width:7}.map .sm{display:none}.map .ast{display:block}.small{display:grid}}
+.map .cp{display:none}
+@media(max-width:600px){.map{margin-inline:-16px}.map .key{padding-inline:16px}.map svg{overflow:visible}.map .co{display:none}.map .cp{display:block}.map text{font-size:30px}.map .cp line{stroke-width:2}.map .sel{stroke-width:7}.map .cp[aria-pressed=true] rect{stroke-width:6}.map g[data-s=WV] text{font-size:21px;transform:translate(-4px,4px)}.map g[data-s=ME] text{transform:translateX(-5px)}.map g[data-s=FL] text{transform:translateX(5px)}.map svg{margin-top:14px}.map g[data-s=HI] text{transform:translateX(-16px)}}
 @media(max-width:820px){.pick .w{grid-template-columns:minmax(0,1fr)}.pick{padding-block:28px}}
 </style>
 <div id="home"><section class="pick" id="choose"><div class="w">
@@ -193,8 +191,10 @@ const votes=p=>D.bills.map((b,i)=>['h','s'].filter(c=>b[c]&&p[c][i]&&p[c][i]!=='
 
 for(const z of ['st','cs','ls'])$(z).insertAdjacentHTML('beforeend',Object.entries(N).map(([k,n])=>`<option value="${k}">${n}</option>`).join(''));
 const as=k=>'*'.repeat(PC[k].I);
+// Phones: larger labels at the edge, spaced for fingers
+const CP={VT:[812,58],NH:[884,-6],MA:[952,196],RI:[952,258],CT:[952,320],NJ:[952,382],DE:[952,444],MD:[952,506]};
 const mapH=nt=>'<svg viewBox="0 0 994 610">'+Object.entries(MAP).map(([k,[d,x,y,w]])=>{const c=CO[k];
- return `<g data-s="${k}" ${nt?'style="--f:#667080"':`style="--f:${fc(k)}"`} role="button" aria-label="${nt?N[k]:N[k]+': '+mg(k)}"><title>${nt?N[k]:N[k]+': '+mg(k)}</title><path d="${d}"/>${c?`<g class="co" data-s="${k}"><line x1="${x}" y1="${y}" x2="${c[0]-(x<c[0]&&c[0]>900?22:0)}" y2="${c[1]}"/><rect x="${c[0]-22}" y="${c[1]-15}" width="44" height="30" rx="5"/><text x="${c[0]}" y="${c[1]}">${nt?k:k+as(k)}</text></g>`:`<text class="${w<36?'sm':''}" x="${k==='HI'?x-34:x}" y="${k==='HI'?y+4:y}">${nt?k:k+as(k)}</text>${!nt&&w<36&&PC[k].I?`<text class="ast" x="${x}" y="${y+10}">${as(k)}</text>`:''}`}</g>`}).join('')+'<path class="sel"/></svg><div class="small">'+Object.keys(CO).map(k=>`<button data-s="${k}" ${nt?'style="--f:#667080"':`style="--f:${fc(k)}"`} aria-label="${nt?N[k]:N[k]+': '+mg(k)}">${nt?k:k+as(k)}</button>`).join('')+'</div>'+(nt?'':'<div class="key"><b>* Independent</b><span>Democrats</span><i></i><span>Republicans</span><p>Party of each state\u2019s current senators and representatives. Independents count toward neither party.</p></div>');
+ return `<g data-s="${k}" ${nt?'style="--f:#667080"':`style="--f:${fc(k)}"`} role="button" aria-label="${nt?N[k]:N[k]+': '+mg(k)}"><title>${nt?N[k]:N[k]+': '+mg(k)}</title><path d="${d}"/>${c?`<g class="co" data-s="${k}"><line x1="${x}" y1="${y}" x2="${c[0]-(x<c[0]&&c[0]>900?22:0)}" y2="${c[1]}"/><rect x="${c[0]-22}" y="${c[1]-15}" width="44" height="30" rx="5"/><text x="${c[0]}" y="${c[1]}">${nt?k:k+as(k)}</text></g>`:`<text x="${k==='HI'?x-34:x}" y="${k==='HI'?y+4:y}">${nt?k:k+as(k)}</text>`}</g>`}).join('')+Object.keys(CP).map(k=>`<g class="cp" data-s="${k}" aria-hidden="true" style="--f:${nt?'#667080':fc(k)}"><line x1="${MAP[k][1]}" y1="${MAP[k][2]}" x2="${CP[k][0]-(CP[k][0]>900?36:0)}" y2="${CP[k][1]+(CP[k][0]>900?0:26)}"/><rect x="${CP[k][0]-36}" y="${CP[k][1]-28}" width="72" height="56" rx="9"/><text x="${CP[k][0]}" y="${CP[k][1]}">${nt?k:k+as(k)}</text></g>`).join('')+'<path class="sel"/></svg>'+(nt?'':'<div class="key"><b>* Independent</b><span>Democrats</span><i></i><span>Republicans</span><p>Party of each state\u2019s current senators and representatives. Independents count toward neither party.</p></div>');
 $('map').innerHTML=mapH(0);$('cmap').innerHTML=mapH(1);
 $('tp').innerHTML='<option value="">All topics</option>'+[...new Set(D.bills.map(b=>b.c))].sort().map(t=>`<option>${t}</option>`).join('');
 
@@ -231,7 +231,7 @@ function draw(){
  if(S.tab==='u')$('ups').innerHTML=UP.map(([h,p,a])=>`<h3 class="up-h">${h}</h3><p class="soft">${p}</p>${a.map(([d,t,w,c,g,s])=>`<div class="u">${when(d)}<div><h4>${t}</h4><p>${w}</p><p class="soft">${c}. Source: <a href="${s[1]}">${s[0]}</a></p></div><span class="tag">${g}</span></div>`).join('')}`).join('');
  const P=inSt();if(S.tab==='m'&&!P.some(p=>p.id===S.m))S.m=P.find(p=>!p.x).id;
  $('sn').textContent=N[S.st]||'All states';$('st').value=S.st;
- for(const b of $('map').querySelectorAll('svg>g,.small button'))b.setAttribute('aria-pressed',b.dataset.s===S.st);$('map').querySelector('.sel').setAttribute('d',S.st?MAP[S.st][0]:'');
+ for(const b of $('map').querySelectorAll('svg>g'))b.setAttribute('aria-pressed',b.dataset.s===S.st);$('map').querySelector('.sel').setAttribute('d',S.st?MAP[S.st][0]:'');
  $('tm').setAttribute('aria-pressed',S.tab==='m');$('tb').setAttribute('aria-pressed',S.tab==='b');$('tm').hidden=!S.st;$('tu').setAttribute('aria-pressed',S.tab==='u');$('uv').hidden=S.tab!=='u';$('body').hidden=S.tab==='u';
  $('mv').hidden=S.tab!=='m';$('bv').hidden=S.tab!=='b';(S.tab==='m'?$('slot1'):$('slot2')).append($('body'));
  if(S.tab==='u')return;
@@ -263,30 +263,33 @@ function drawL(){if(!$('lb').firstChild)$('lb').innerHTML=IM.map((z,i)=>`<detail
  if(!LV)fetch('laws.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{LV=a}).catch(()=>{LV='x'}).finally(drawL)}
 $('lb').addEventListener('toggle',e=>{const d=e.target;if(d.open)d.querySelector('.vv').innerHTML=lawVotes(+d.dataset.i)},true);
 const lopen=()=>{for(const d of $('lb').children)if(d.open)d.querySelector('.vv').innerHTML=lawVotes(+d.dataset.i)};$('lq').oninput=lopen;$('ls').onchange=lopen;
-function drawC(){const k=S.cs,A=CD.c.filter(c=>c.st===k),y=dt(CD.date);$('cs').value=k;for(const b of $('cmap').querySelectorAll('svg>g,.small button'))b.setAttribute('aria-pressed',b.dataset.s===k);$('cmap').querySelector('.sel').setAttribute('d',k?MAP[k][0]:'');
+function drawC(){const k=S.cs,A=CD.c.filter(c=>c.st===k),y=dt(CD.date);$('cs').value=k;for(const b of $('cmap').querySelectorAll('svg>g'))b.setAttribute('aria-pressed',b.dataset.s===k);$('cmap').querySelector('.sel').setAttribute('d',k?MAP[k][0]:'');
  if(!k){$('cb').innerHTML=`<h2>Next elections</h2><h3>${y}</h3><p>All 435 House seats and ${CD.se.length} regular Senate seats. Source: <a href="${E(CD.src[1])}">${E(CD.src[0])}</a></p>${CD.sp.map(q=>`<h3>${N[q.st]}: special U.S. Senate election</h3><p>${spx(q)}</p>`).join('')}<p style="margin-top:28px"><b>Choose a state above to see who has filed.</b></p>${HOW}`;return}
  const sen=A.filter(c=>c.i[0]==='S'&&!c.s),h=A.filter(c=>c.i[0]==='H'),n=CD.dn[k],ds=[...new Set(h.map(c=>c.d))],no=[];for(let i=1;i<=n;i++)if(!ds.includes(i))no.push(i);
  $('cb').innerHTML=`<h2>${N[k]}</h2>${CD.sp.filter(q=>q.st===k).map(q=>`<h3>U.S. Senate, special election</h3><p class="soft">${spx(q)}</p>${list(A.filter(c=>c.i[0]==='S'&&c.s))}`).join('')}${CD.se.includes(k)?`<h3>U.S. Senate</h3><p class="soft">Election ${y}</p>${list(sen)}`:CD.sp.some(q=>q.st===k)?'':`<h3>U.S. Senate</h3><p class="soft">No Senate seat is up in ${CD.y}.</p>`}<h3>U.S. House</h3><p class="soft">Election ${y}</p>${CD.nt[k]?`<p style="margin-top:8px">${E(CD.nt[k][0])} Source: <a href="${E(CD.nt[k][2])}">${E(CD.nt[k][1])}</a></p>`:''}${n===1?list(h):ds.map(d=>`<h4>District ${d}</h4>${h.filter(c=>c.d===d).map(crow).join('')}`).join('')+(no.length?`<p class="soft" style="margin-top:18px">No current filings yet: ${no.length===1?'District':'Districts'} ${rng(no)}.</p>`:'')}${HOW}`}
 const hash=()=>S.v===2?'#laws':S.v?'#candidates'+(S.cs?'-'+S.cs.toLowerCase():''):S.tab==='u'?'#'+(S.st?S.st.toLowerCase()+'-':'')+'upcoming':S.st?'#'+S.st.toLowerCase()+(S.tab==='b'?'-bills':'-'+S.m):'#choose';
 function go(o,top){Object.assign(S,o);draw();if(location.hash!==hash())history.pushState(null,'',hash());try{localStorage.setItem('cvt-state',S.st)}catch(e){}
- if(top)document.querySelector('.bar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ if(top)snap()}
+// Phones: jump straight to the member's name and details, just under the fixed bar
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',jump=(el,off)=>scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-off),behavior:'instant'});
+function snap(){const b=document.querySelector('.bar'),m=document.querySelector('.mob');if(S.tab==='m'&&m.offsetHeight)jump(m,b.offsetHeight+10);else b.scrollIntoView({behavior:calm()})}
 function read(){if(location.hash==='#laws'){S.v=2;return true}const cx=location.hash.match(/^#candidates(?:-([a-z]{2}))?$/);if(cx){const k=(cx[1]||'').toUpperCase();S.v=1;S.cs=N[k]?k:'';return true}S.v=0;if(location.hash==='#upcoming'){Object.assign(S,{st:'',tab:'u',m:''});return true}const [s,r]=location.hash.slice(1).split('-');const k=(s||'').toUpperCase();if(!N[k])return false;Object.assign(S,{st:k,tab:r==='bills'?'b':r==='upcoming'?'u':'m',m:r&&r!=='bills'&&r!=='upcoming'?r:''});return true}
 $('map').onclick=e=>{const s=e.target.closest('[data-s]')?.dataset.s;if(s)go({st:s,tab:'m',m:''},1)};
 $('cmap').onclick=e=>{const s=e.target.closest('[data-s]')?.dataset.s;if(s)goc(s)};$('cs').onchange=e=>goc(e.target.value);
-function goc(k){S.cs=k;draw();if(location.hash!==hash())history.pushState(null,'',hash());if(k)$('cb').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function goc(k){S.cs=k;draw();if(location.hash!==hash())history.pushState(null,'',hash());if(k){const h=$('cb').querySelector('h2');if(innerWidth<=820)jump(h,16);else $('cb').scrollIntoView({behavior:calm()})}}
 $('st').onchange=e=>go({st:e.target.value,tab:'m',m:''},!!e.target.value);
 $('tm').onclick=()=>go({tab:'m'});$('tb').onclick=()=>go({tab:'b'});$('tu').onclick=()=>go({tab:'u'});
 $('list').onclick=e=>{const b=e.target.closest('button');if(b){const y=$('list').scrollTop;go({m:b.dataset.m});$('list').scrollTop=y}};
-$('ms').onchange=e=>go({m:e.target.value});
+$('ms').onchange=e=>go({m:e.target.value},1);
 $('pg').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;PG=+b.dataset.p;rows();$('res').scrollIntoView({block:'center'});$('pg').querySelector('[aria-current]').focus({preventScroll:true})};
 $('q').oninput=rows;$('tp').onchange=rows;$('vf').onchange=rows;
 for(const [ev,on] of [['pointerover',1],['pointerout',0]])$('who').addEventListener(ev,e=>{const k=e.target.closest('.mo [data-k]')?.dataset.k,m=e.target.closest('.mo');if(k===undefined||!m)return;if(m.id==='vr')return spot(m,k,on);m.querySelector('svg').classList.toggle('on',!!on);for(const x of m.querySelectorAll('[data-k]'))x.classList.toggle('hi',!!on&&x.dataset.k===k);
  const r=FI.m[S.m],t=m.querySelectorAll('text'),q=r.q[k];t[0].textContent=sh(on?q:r.t);t[1].textContent=on?(q/r.q.reduce((a,b)=>a+Math.max(b,0),0)*100).toFixed(1)+'% of receipts':'total raised'});
-addEventListener('popstate',()=>{const w=S.v;if(!read())Object.assign(S,{st:'',tab:'b',m:''});draw();if(w!==S.v)scrollTo(0,0)});
+addEventListener('popstate',()=>{const w=S.v;if(!read())Object.assign(S,{st:'',tab:'b',m:''});draw();if(w!==S.v){scrollTo(0,0);if(!S.v&&S.tab==='m')snap()}});
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({S,q:$('q').value,t:$('tp').value,f:$('vf').value}));
-function start(d){if(d?.S){Object.assign(S,d.S)}else if(!read()){let s='';try{s=localStorage.getItem('cvt-state')||''}catch(e){}if(N[s])Object.assign(S,{st:s,tab:'m'})}
- draw();if(d?.S){$('q').value=d.q||'';$('tp').value=d.t||'';$('vf').value=d.f||'';rows()}}
+function start(d){let hs=false;if(d?.S){Object.assign(S,d.S)}else if(hs=read()){}else{let s='';try{s=localStorage.getItem('cvt-state')||''}catch(e){}if(N[s])Object.assign(S,{st:s,tab:'m'})}
+ draw();if(hs&&!S.v&&S.tab==='m'&&scrollY<9)snap();if(d?.S){$('q').value=d.q||'';$('tp').value=d.t||'';$('vf').value=d.f||'';rows()}}
 hot?.ready?hot.ready(start):start(hot?.data);
 fetch('contacts.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{CI=Object.fromEntries(a.map(c=>[c.id,c]))}).catch(()=>{CI={}}).finally(()=>{const p=D.people.find(x=>x.id===S.m);if(p&&$('ct'))$('ct').innerHTML=contact(p)});
 fetch('finance.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{FI=a}).catch(()=>{FI={m:{}}}).finally(()=>{const p=D.people.find(x=>x.id===S.m);if(p&&$('mo'))$('mo').innerHTML=money(p)});
