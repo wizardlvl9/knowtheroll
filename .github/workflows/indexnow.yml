@@ -9,6 +9,10 @@ jobs:
         with: { fetch-depth: 2 }
       - run: |
           sleep 120
-          git diff --name-only --diff-filter=AM HEAD~1 HEAD -- '*.html' | grep -v '^404' | sed 's#index.html$##; s#^#https://knowtheroll.org/#' | jq -R . | jq -s '{host:"knowtheroll.org",key:"2a4cd8de586bbc92fac3076ffc9adcc7",keyLocation:"https://knowtheroll.org/2a4cd8de586bbc92fac3076ffc9adcc7.txt",urlList:.}' > b.json
+          if git diff --name-only HEAD~1 HEAD | grep -q indexnow.yml; then git ls-files '*.html'; else git diff --name-only --diff-filter=AM HEAD~1 HEAD -- '*.html'; fi | grep -v '^404' | sed 's#index.html$##; s#^#https://knowtheroll.org/#' | jq -R . | jq -s '{host:"knowtheroll.org",key:"2a4cd8de586bbc92fac3076ffc9adcc7",keyLocation:"https://knowtheroll.org/2a4cd8de586bbc92fac3076ffc9adcc7.txt",urlList:.}' > b.json
           jq '.urlList|length' b.json
-          [ "$(jq '.urlList|length' b.json)" = 0 ] || curl -sS -w 'answer %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' -d @b.json https://api.indexnow.org/indexnow
+          [ "$(jq '.urlList|length' b.json)" = 0 ] && exit 0
+          for n in 1 2 3 4 5 6; do
+            c=$(curl -sS -o a.txt -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' -d @b.json https://api.indexnow.org/indexnow); echo "answer $c"; cat a.txt
+            case $c in 200|202) exit 0;; esac; sleep 180
+          done
