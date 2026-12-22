@@ -1,0 +1,38 @@
+#!/bin/bash
+# Runs in the emulator: installs the app, opens pages, saves screenshots and a log.
+set -x; mkdir -p out/shots; P=org.knowtheroll.app
+shot(){ adb exec-out screencap -p > out/shots/$1.png; }
+act(){ adb shell dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity" | tee -a out/result.txt; }
+tap(){ # tap the centre of the first element whose text or description contains $1
+ adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull /sdcard/u.xml out/u.xml >/dev/null
+ python3 - "$1" > /tmp/xy <<'P'
+import re,sys
+t=open('out/u.xml',encoding='utf8').read()
+for m in re.finditer(r'<node [^>]*>',t):
+    n=m.group(0)
+    if re.search(r'(text|content-desc)="[^"]*'+re.escape(sys.argv[1]),n):
+        a=list(map(int,re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',n).groups()))
+        if a[3]>a[1]: print((a[0]+a[2])//2,(a[1]+a[3])//2); break
+P
+ echo "tap '$1' at $(cat /tmp/xy)" >> out/result.txt; [ -s /tmp/xy ] && adb shell input tap $(cat /tmp/xy); }
+adb install app/build/outputs/apk/debug/app-debug.apk
+adb shell settings put global window_animation_scale 0
+adb logcat -c
+adb shell am start -W -n $P/.MainActivity | tee -a out/result.txt; sleep 25; shot 1-home; act
+tap "Impactful legislation"; sleep 5; shot 2-laws; act
+adb shell input keyevent BACK; sleep 3; shot 3-back; act
+tap "Upcoming candidates"; sleep 5; shot 4-candidates
+adb shell input keyevent BACK; sleep 3
+tap "NC"; sleep 6; shot 5-state
+adb shell input swipe 500 1600 500 500 300; sleep 2; shot 6-member
+adb shell input swipe 500 1600 500 300 300; sleep 2; shot 7-member2
+tap "202-224"; sleep 5; shot 8-dialer; echo "after phone tap:" >> out/result.txt; act
+adb shell input keyevent BACK; sleep 2; adb shell am start -n $P/.MainActivity; sleep 3; act
+adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; sleep 4; shot 9-landscape
+adb shell settings put system user_rotation 0; sleep 2
+adb shell am force-stop $P; adb shell svc wifi disable; adb shell svc data disable; sleep 4
+adb shell am start -W -n $P/.MainActivity; sleep 12; shot 10-offline-saved
+adb shell pm clear $P; adb shell am start -W -n $P/.MainActivity; sleep 10; shot 11-offline-empty
+adb shell svc wifi enable; adb shell svc data enable; sleep 15; tap "Try again"; sleep 20; shot 12-retry
+echo "BACK from first page:" >> out/result.txt; adb shell input keyevent BACK; sleep 3; act
+adb logcat -d | grep -E "AndroidRuntime|FATAL|ANR in|chromium.*(ERROR|Uncaught)|$P.*(crash|died)" > out/log.txt; exit 0
