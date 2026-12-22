@@ -1,0 +1,56 @@
+12-22 01:30:21.008  2194  2290 E chromium: [ERROR:simple_version_upgrade.cc(151)] Failed to write a new fake index.
+12-22 01:30:21.009  2194  2296 E chromium: [ERROR:simple_version_upgrade.cc(151)] Failed to write a new fake index.
+12-22 01:30:25.413  2382  2382 E chromium: [1222/013025.412943:ERROR:aw_component_update_service.cc(285)] No directory found for component llkgjffcdpffmhiakmfcdcblohccpfmo
+12-22 01:30:47.873  3930  3930 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 01:30:47.885  3930  3930 I AndroidRuntime: Using default boot image
+12-22 01:30:47.885  3930  3930 I AndroidRuntime: Leaving lock profiling enabled
+12-22 01:30:48.226  3930  3930 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 01:30:49.874  3930  3930 D AndroidRuntime: Shutting down VM
+12-22 01:30:54.209  4083  4083 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 01:30:54.222  4083  4083 I AndroidRuntime: Using default boot image
+12-22 01:30:54.222  4083  4083 I AndroidRuntime: Leaving lock profiling enabled
+12-22 01:30:54.394  4083  4083 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 01:30:55.891  4083  4083 D AndroidRuntime: Shutting down VM
+12-22 01:31:06.922  4408  4408 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 01:31:06.944  4408  4408 I AndroidRuntime: Using default boot image
+12-22 01:31:06.944  4408  4408 I AndroidRuntime: Leaving lock profiling enabled
+12-22 01:31:07.399  4408  4408 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 01:31:08.650  4408  4408 D AndroidRuntime: Shutting down VM
+12-22 01:31:20.241  4609  4609 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 01:31:20.283  4609  4609 I AndroidRuntime: Using default boot image
+12-22 01:31:20.283  4609  4609 I AndroidRuntime: Leaving lock profiling enabled
+12-22 01:31:20.646  4609  4609 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 01:31:21.843  4609  4609 D AndroidRuntime: Shutting down VM
+12-22 01:31:29.092  4677  4677 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 01:31:29.095  4677  4677 I AndroidRuntime: Using default boot image
+12-22 01:31:29.095  4677  4677 I AndroidRuntime: Leaving lock profiling enabled
+12-22 01:31:29.162  4677  4677 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 01:31:30.290  4677  4677 D AndroidRuntime: Shutting down VM
+12-22 01:31:49.744  4834  4834 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 01:31:49.746  4834  4834 I AndroidRuntime: Using default boot image
+12-22 01:31:49.746  4834  4834 I AndroidRuntime: Leaving lock profiling enabled
+12-22 01:31:49.831  4834  4834 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 01:31:50.963  4834  4834 D AndroidRuntime: Shutting down VM
+12-22 01:31:52.090  4856  4856 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 01:31:52.092  4856  4856 I AndroidRuntime: Using default boot image
+12-22 01:31:52.092  4856  4856 I AndroidRuntime: Leaving lock profiling enabled
+12-22 01:31:52.166  4856  4856 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 01:31:53.244  4856  4856 D AndroidRuntime: Shutting down VM
+12-22 01:32:03.443  5002  5002 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 01:32:03.446  5002  5002 I AndroidRuntime: Using default boot image
+12-22 01:32:03.446  5002  5002 I AndroidRuntime: Leaving lock profiling enabled
+12-22 01:32:03.516  5002  5002 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 01:32:04.599  5002  5002 D AndroidRuntime: Shutting down VM
+12-22 01:32:34.943   640   672 W ActivityTaskManager: Force removing ActivityRecord{201997341 u0 org.knowtheroll.app/.MainActivity t7 f}}: app died, no saved state
+12-22 01:32:39.865  5673  5694 E chromium: [1222/013239.865346:ERROR:variations_seed_loader.cc(39)] Seed missing signature.
+12-22 01:32:52.541   640  1802 W ActivityTaskManager: Force removing ActivityRecord{190632798 u0 org.knowtheroll.app/.MainActivity t10 f}}: app died, no saved state
+12-22 01:32:52.544  5710  5710 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-22 01:32:53.485  5808  5840 E chromium: [ERROR:simple_version_upgrade.cc(151)] Failed to write a new fake index.
+12-22 01:32:53.489  5808  5840 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/org.knowtheroll.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-22 01:32:53.489  5808  5840 E chromium: [ERROR:simple_index_file.cc(613)] Could not reconstruct index from disk
+12-22 01:33:19.167  5996  5996 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-22 01:33:19.170  5996  5996 I AndroidRuntime: Using default boot image
+12-22 01:33:19.170  5996  5996 I AndroidRuntime: Leaving lock profiling enabled
+12-22 01:33:19.284  5996  5996 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-22 01:33:20.329  5996  5996 D AndroidRuntime: Shutting down VM
+12-22 01:33:41.903  5808  5808 E chromium: [ERROR:aw_browser_terminator.cc(165)] Renderer process (5846) crash detected (code -1).

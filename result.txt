@@ -1,0 +1,29 @@
+build exit 0
+Starting: Intent { cmp=org.knowtheroll.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: org.knowtheroll.app/.MainActivity
+TotalTime: 3048
+WaitTime: 3068
+Complete
+    topResumedActivity=ActivityRecord{201997341 u0 org.knowtheroll.app/.MainActivity t7}
+tap 'Impactful legislation' at 284 1144
+    topResumedActivity=ActivityRecord{201997341 u0 org.knowtheroll.app/.MainActivity t7}
+tap 'One Big' at 542 1523
+    topResumedActivity=ActivityRecord{201997341 u0 org.knowtheroll.app/.MainActivity t7}
+tap 'Upcoming candidates' at 797 1144
+tap 'TX' at 499 1573
+home after back:
+    topResumedActivity=ActivityRecord{201997341 u0 org.knowtheroll.app/.MainActivity t7}
+tap '202-224' at 183 1441
+after phone tap:
+    topResumedActivity=ActivityRecord{11390189 u0 com.google.android.dialer/com.android.dialer.main.impl.MainActivity t8}
+back in app:
+    topResumedActivity=ActivityRecord{201997341 u0 org.knowtheroll.app/.MainActivity t7}
+tap 'Send a message' at 202 1753
+after message link:
+    topResumedActivity=ActivityRecord{115527927 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t9}
+    topResumedActivity=ActivityRecord{201997341 u0 org.knowtheroll.app/.MainActivity t7}
+tap 'Try again' at 540 1341
+BACK from first page:
+    topResumedActivity=ActivityRecord{115527927 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t9}
