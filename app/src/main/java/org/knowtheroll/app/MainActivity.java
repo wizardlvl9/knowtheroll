@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.Insets;
 import android.net.Uri;
@@ -231,6 +232,9 @@ public class MainActivity extends Activity {
         Button b = new Button(this);
         b.setText(R.string.retry);
         b.setAllCaps(false);
+        b.setBackgroundTintList(ColorStateList.valueOf(getColor(R.color.gold)));
+        b.setTextColor(getColor(R.color.navy));
+        b.setPadding(dp(24), 0, dp(24), 0);
         b.setOnClickListener(v -> reload());
         l.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(56)));
         l.setVisibility(View.GONE);
