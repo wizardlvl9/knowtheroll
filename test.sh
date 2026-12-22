@@ -27,8 +27,8 @@ tap "Impactful legislation" "282 1144"; sleep 6; shot 2-laws; act; up; shot 2b-l
 back; shot 3-back; act
 tap "Upcoming candidates" "798 1144"; sleep 6; shot 4-candidates; tap "TX"; sleep 5; shot 4b-candidates-state; back; back
 echo "home after back:" >> out/result.txt; act
-tap "VT" "159 1970"; sleep 7; shot 5-state
-tap "202-224"; sleep 6; shot 8-dialer; echo "after phone tap:" >> out/result.txt; act
+adb shell input tap 159 1970; sleep 7; shot 5-state
+for n in 1 2 3; do find_xy "202-224"; [ -s /tmp/xy ] && break; up 1000; done; shot 5b-contact; tap "202-224"; sleep 6; shot 8-dialer; echo "after phone tap:" >> out/result.txt; act
 adb shell am start -n $P/.MainActivity; sleep 3; echo "back in app:" >> out/result.txt; act
 tap "Send a message"; sleep 8; shot 8b-browser; echo "after message link:" >> out/result.txt; act
 adb shell am start -n $P/.MainActivity; sleep 3; act
